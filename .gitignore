@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# HyperFrames local state & render outputs
+.hyperframes/
+renders/
+out/
+dist/
+*.mp4
+*.mov
+*.webm
+
+# OS & editor files
+.DS_Store
+Thumbs.db
