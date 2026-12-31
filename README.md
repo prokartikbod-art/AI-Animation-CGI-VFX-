@@ -53,6 +53,22 @@ winget install Gyan.FFmpeg
 ffmpeg -version && ffprobe -version
 ```
 
+### Whisper (`whisper.cpp`)
+
+- **Repositories:** [ggml-org/whisper.cpp](https://github.com/ggml-org/whisper.cpp) (`v1.9.6`, MIT) · upstream model: [openai/whisper](https://github.com/openai/whisper) (`v20250625`, MIT)
+- **What it does:** Fast, offline C/C++ port of OpenAI's Whisper automatic speech recognition (ASR) model for transcribing narration/dialogue into `.txt`, `.srt`, `.vtt`, and `.json` captions for animation, VFX, and HyperFrames videos. Runs efficiently on CPU without requiring PyTorch.
+
+#### Build from source
+
+```bash
+git clone --depth 1 --branch v1.9.6 https://github.com/ggml-org/whisper.cpp.git ~/.local/src/whisper.cpp
+cmake -S ~/.local/src/whisper.cpp -B ~/.local/src/whisper.cpp/build -DCMAKE_BUILD_TYPE=Release
+cmake --build ~/.local/src/whisper.cpp/build -j 4 --target whisper-cli
+ln -sf ~/.local/src/whisper.cpp/build/bin/whisper-cli ~/.local/bin/whisper-cli
+```
+
+Alternative Python CLI: `pip install openai-whisper`.
+
 ## Starter Projects
 
 ### `hyperframes-starter/`
@@ -80,3 +96,7 @@ Key files:
 ### `ffmpeg-starter/`
 
 An executable wrapper script and cheat sheet for common AI animation, CGI, and VFX FFmpeg tasks (`probe`, `frames-to-mp4`, `mp4-to-frames`, `mux-audio`, `to-gif`, `test-sample`). See [`ffmpeg-starter/README.md`](ffmpeg-starter/README.md) for usage examples and one-liners.
+
+### `whisper-starter/`
+
+An executable wrapper script and workflow guide for offline speech-to-text transcription and caption export using `whisper.cpp` and FFmpeg (`download-model`, `transcribe`, `srt`, `vtt`). See [`whisper-starter/README.md`](whisper-starter/README.md) for usage and model choices.
