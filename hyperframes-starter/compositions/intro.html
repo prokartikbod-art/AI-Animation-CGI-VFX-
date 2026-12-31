@@ -1,0 +1,91 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display, "Inter", sans-serif);
+    }
+    #title-inner {
+      width: 100%;
+      max-width: 1440px;
+      padding: 0 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 28px;
+    }
+    #accent-line {
+      width: 140px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--accent, #38bdf8);
+      transform-origin: center center;
+    }
+    #headline {
+      color: var(--ink, #f8fafc);
+      font-size: 92px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+    }
+    #subtitle {
+      color: var(--muted, #94a3b8);
+      font-family: var(--font-mono, "Space Mono", monospace);
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div id="title-inner" class="clip" data-start="0" data-duration="10" data-track-index="0">
+      <div id="accent-line"></div>
+      <h1 id="headline" data-var-text="headline">AI Animation, CGI &amp; VFX</h1>
+      <p id="subtitle" data-var-text="subtitle">Built with HyperFrames · HTML to MP4</p>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Keep the headline readable on frame 0 so the first frame works as a thumbnail.
+    tl.fromTo(
+      "#accent-line",
+      { scaleX: 0.65 },
+      { scaleX: 1.8, duration: 8.6, ease: "power1.inOut" },
+      0,
+    );
+    tl.fromTo(
+      "#headline",
+      { y: 12, scale: 0.985 },
+      { y: 0, scale: 1, duration: 0.9, ease: "power3.out" },
+      0,
+    );
+    tl.fromTo(
+      "#subtitle",
+      { y: 18, opacity: 0.2 },
+      { y: 0, opacity: 1, duration: 0.75, ease: "power3.out" },
+      0.15,
+    );
+    tl.to(
+      "#headline",
+      { y: -16, opacity: 0, duration: 0.6, ease: "power2.in" },
+      9.2,
+    );
+    tl.to(
+      "#subtitle",
+      { y: -10, opacity: 0, duration: 0.55, ease: "power2.in" },
+      9.15,
+    );
+    tl.to(
+      "#accent-line",
+      { scaleX: 0, opacity: 0, duration: 0.5, ease: "power2.in" },
+      9.25,
+    );
+
+    window.__timelines["intro"] = tl;
+    tl.seek(0);
+  </script>
+</template>
