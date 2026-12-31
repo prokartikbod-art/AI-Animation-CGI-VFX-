@@ -9,6 +9,7 @@ dist/
 *.mp4
 *.mov
 *.webm
+ggml-*.bin
 
 # OS & editor files
 .DS_Store
