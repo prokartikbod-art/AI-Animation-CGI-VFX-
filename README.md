@@ -69,6 +69,18 @@ ln -sf ~/.local/src/whisper.cpp/build/bin/whisper-cli ~/.local/bin/whisper-cli
 
 Alternative Python CLI: `pip install openai-whisper`.
 
+### Edge TTS (`edge-tts`)
+
+- **Repository:** [rany2/edge-tts](https://github.com/rany2/edge-tts) (`7.4.3`, LGPLv3; `src/edge_tts/srt.py` MIT)
+- **What it does:** Python CLI and library for Microsoft Edge's online neural text-to-speech service. Generates MP3 voiceovers and matching SRT subtitles with no Edge browser or API key required (requires outbound internet access).
+
+#### Install
+
+```bash
+pip install edge-tts
+edge-tts --version
+```
+
 ## Starter Projects
 
 ### `hyperframes-starter/`
@@ -100,3 +112,7 @@ An executable wrapper script and cheat sheet for common AI animation, CGI, and V
 ### `whisper-starter/`
 
 An executable wrapper script and workflow guide for offline speech-to-text transcription and caption export using `whisper.cpp` and FFmpeg (`download-model`, `transcribe`, `srt`, `vtt`). See [`whisper-starter/README.md`](whisper-starter/README.md) for usage and model choices.
+
+### `edge-tts-starter/`
+
+An executable wrapper script and workflow guide for Microsoft Edge online neural text-to-speech voiceovers and SRT subtitles (`voices`, `speak`, `speak-file`, `subtitles`, `subtitles-file`). See [`edge-tts-starter/README.md`](edge-tts-starter/README.md) for usage and FFmpeg/HyperFrames narration workflows.
