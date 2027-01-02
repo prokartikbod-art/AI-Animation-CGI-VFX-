@@ -11,6 +11,10 @@ dist/
 *.webm
 ggml-*.bin
 
+# Python
+__pycache__/
+*.py[cod]
+
 # OS & editor files
 .DS_Store
 Thumbs.db
