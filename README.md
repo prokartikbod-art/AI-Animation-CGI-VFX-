@@ -81,6 +81,22 @@ pip install edge-tts
 edge-tts --version
 ```
 
+### Blender (`4.0.2`), ImageMagick & Python Anime/Action Stack
+
+- **Local CPU tools:**
+  - **Blender** `4.0.2` (Cycles CPU headless 3D fight previz, Grease Pencil, toon rim shaders)
+  - **ImageMagick** `6.9.12-98` (batch resizing, ink thresholds, sprite strips)
+  - **OpenCV** `5.1.0`, **NumPy** `2.5.5`, **SciPy**, **Pillow** `13.0.0` (speed lines, impact frames, hitstop/shake, cel-shading)
+  - **PySceneDetect** `0.7.4` (automatic shot/cut boundary export)
+  - **librosa** `1.0.1` + **soundfile** (BPM, beat tracking, and audio onset peaks)
+  - **yt-dlp** `2026.12.12` (fetch authorized reference clips)
+- **Full tool matrix (including GPU/cloud AI video generators & desktop GUI studios):** see [`TOOLS_MATRIX.md`](TOOLS_MATRIX.md).
+
+```bash
+sudo apt-get update && sudo apt-get install -y --no-install-recommends blender imagemagick
+pip install numpy pillow scipy opencv-python-headless scenedetect soundfile librosa yt-dlp
+```
+
 ## Agent Skills
 
 ### `reverse-any-video`
@@ -91,6 +107,8 @@ edge-tts --version
 
 ```bash
 npx hyperframes skills update reverse-any-video
+# Additional skills for other video types:
+npx hyperframes skills update remotion-to-hyperframes slideshow figma
 ```
 
 ## Starter Projects
@@ -132,3 +150,7 @@ An executable wrapper script and workflow guide for Microsoft Edge online neural
 ### `reverse-any-video-starter/`
 
 A workflow guide for reversing reference videos (including animated/anime films) into editable HyperFrames projects using [`skills/reverse-any-video/`](skills/reverse-any-video/), `hyperframes measure`/`diff`, FFmpeg, Whisper, and Edge TTS. See [`reverse-any-video-starter/README.md`](reverse-any-video-starter/README.md).
+
+### `anime-action-toolkit/`
+
+Local scripts for stylized anime VFX, action fight hits, beat-synced AMV pacing, shot detection, and headless Blender 3D duel previz (`anime_fx.py`, `scene_detect.py`, `blender_fight_previz.py`). See [`anime-action-toolkit/README.md`](anime-action-toolkit/README.md) and [`TOOLS_MATRIX.md`](TOOLS_MATRIX.md).
