@@ -81,6 +81,18 @@ pip install edge-tts
 edge-tts --version
 ```
 
+## Agent Skills
+
+### `reverse-any-video`
+
+- **Source:** [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/main/skills/reverse-any-video) (`v0.10.84`, Apache 2.0)
+- **Vendored at:** [`skills/reverse-any-video/`](skills/reverse-any-video/) (`SKILL.md` + `references/{animated,match,people,start}.md` + `NOTICE.md`)
+- **What it does:** Teaches coding agents to rebuild any reference video (motion graphics, talking heads, live action, or anime/animated films) as an editable HyperFrames project, checked frame by frame against the original (`hyperframes reverse start`, `measure`, `diff`). Note: `reverse start` requires HyperFrames Pro on HeyGen; local `measure` commands work offline.
+
+```bash
+npx hyperframes skills update reverse-any-video
+```
+
 ## Starter Projects
 
 ### `hyperframes-starter/`
@@ -116,3 +128,7 @@ An executable wrapper script and workflow guide for offline speech-to-text trans
 ### `edge-tts-starter/`
 
 An executable wrapper script and workflow guide for Microsoft Edge online neural text-to-speech voiceovers and SRT subtitles (`voices`, `speak`, `speak-file`, `subtitles`, `subtitles-file`). See [`edge-tts-starter/README.md`](edge-tts-starter/README.md) for usage and FFmpeg/HyperFrames narration workflows.
+
+### `reverse-any-video-starter/`
+
+A workflow guide for reversing reference videos (including animated/anime films) into editable HyperFrames projects using [`skills/reverse-any-video/`](skills/reverse-any-video/), `hyperframes measure`/`diff`, FFmpeg, Whisper, and Edge TTS. See [`reverse-any-video-starter/README.md`](reverse-any-video-starter/README.md).
